@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!-- saved from url=(0049)file:///C:/Users/PCC09/Downloads/index%20(1).html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <title>Unit Conversions</title>
+      <link rel="stylesheet" href="file:///C:/Users/PCC09/Downloads/style.css">
+  </head>
+  <body>
+      <section id="home">
+        <header>
+          Unit Conversions
+        </header>
+        <nav>
+          <div class="topdiv">
+            <a href="file:///C:/Users/PCC09/Downloads/index%20(1).html#temperature"><button class="topmenu">Temperature</button></a>
+            <a href="file:///C:/Users/PCC09/Downloads/index%20(1).html#weight"><button class="topmenu">Weight</button></a>
+            <a href="file:///C:/Users/PCC09/Downloads/index%20(1).html#distance"><button class="topmenu">Distance</button></a>
+          </div>
+        </nav>
+      </section>    
+      <div id="all-conversion-sections">
+        <section id="temperature" class="b temperature">
+          <div id="tmp">
+            <figure>
+              <img src="../images/thermo.png" width="150px">
+              <figcaption>Celcius to Farenheit Conversion</figcaption>
+            </figure>
+            <article>
+              <fieldset>
+                <legend>Temperature</legend>
+                <label for="Temperature">Celsius</label> <br>
+              <input type="number" id="c"> <br>
+                  <button id="temperature"> Convert </button> <br>
+                  <input type="number" id="f"> <br>
+              <label for="Temperature">Fahrenheit</label>
+              </fieldset>
+              <aside>
+                To convert celsuis to fahrenheit yourself, use this formula replacing the `C` with your temperature in celsuis: (C × 9/5) + 32
+              </aside>
+            </article>
+          </div>
+        </section>
+      
+        <section id="weight" class="b weight">          
+  <div id="wgt">
+    <figure>
+      <img src="../images/weight.png" width="150px">
+      <figcaption>Kilograms to Pound Conversion</figcaption>
+    </figure>
+    <article>
+      <fieldset>
+        <legend>Weight</legend>
+        <label for="kg">KG</label> <br>
+        <input type="number" id="kg"> <br>
+        <button id="weight"> Convert </button>  <br>
+        <input type="number" id="lbs">  <br>
+        <label for="lbs">Pounds</label>    
+      </fieldset>
+      <aside>
+        To convert kilograms to pounds yourself, use this formula replacing the `kg` with your weight in kilograms: kg x 2.205
+      </aside>      
+    </article>
+  </div>
+</section>
+
+<section id="distance" class="b distance">
+  <div id="dst">
+    <figure>
+      <img src="../images/speedo.png" width="150px">
+      <figcaption>Kilometers to Miles Conversion</figcaption>
+    </figure>
+    <article>
+      <fieldset>
+        <legend>Distance</legend>
+        <label for="km">KM</label> <br>
+        <input type="number" id="km">  <br>
+        <button id="distance"> Convert </button> <br>
+        <input type="number" id="miles">  <br>
+        <label for="miles">Miles</label>
+      </fieldset>
+      <aside>
+        To convert kilometers to miles yourself, use this formula replacing the `km` with your distance in kilometers: km ÷ 1.609
+      </aside>
+    </article>
+  </div>
+</section>
+      </div>
+    <div id="go-home" class="iconbutton">
+      <a href="file:///C:/Users/PCC09/Downloads/conversions%20(1).html#home">
+        <img src="./images/home.svg">
+      </a>
+    </div>
+    <footer>Learn more about HTML and CSS as a part of IBM Fullstack Cloud Developer Certification</footer>
+  <script>
+// Temperature conversion (two-way)
+document.getElementById("c").addEventListener("input", function() {
+  let c = parseFloat(this.value);
+  if (!isNaN(c)) {
+    document.getElementById("f").value = ((c * 9/5) + 32).toFixed(2);
+  }
+});
+document.getElementById("f").addEventListener("input", function() {
+  let f = parseFloat(this.value);
+  if (!isNaN(f)) {
+    document.getElementById("c").value = ((f - 32) * 5/9).toFixed(2);
+  }
+});
+
+// Weight conversion (two-way)
+document.getElementById("kg").addEventListener("input", function() {
+  let kg = parseFloat(this.value);
+  if (!isNaN(kg)) {
+    document.getElementById("lbs").value = (kg * 2.205).toFixed(2);
+  }
+});
+document.getElementById("lbs").addEventListener("input", function() {
+  let lbs = parseFloat(this.value);
+  if (!isNaN(lbs)) {
+    document.getElementById("kg").value = (lbs / 2.205).toFixed(2);
+  }
+});
+
+// Distance conversion (two-way)
+document.getElementById("km").addEventListener("input", function() {
+  let km = parseFloat(this.value);
+  if (!isNaN(km)) {
+    document.getElementById("miles").value = (km / 1.609).toFixed(2);
+  }
+});
+document.getElementById("miles").addEventListener("input", function() {
+  let miles = parseFloat(this.value);
+  if (!isNaN(miles)) {
+    document.getElementById("km").value = (miles * 1.609).toFixed(2);
+  }
+});
+</script>
+
+</body>
+</html>
